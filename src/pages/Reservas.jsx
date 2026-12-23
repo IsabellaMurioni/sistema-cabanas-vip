@@ -144,7 +144,7 @@ function saldoRestante(r) {
 
 export default function Reservas() {
   const navigate = useNavigate()
-  const { complejoActivo } = useComplejo()
+  const { complejoActivo, soloLectura } = useComplejo()
   const [reservas, setReservas]       = useState([])
   const [loading, setLoading]         = useState(true)
   const [search, setSearch]           = useState('')
@@ -230,9 +230,11 @@ export default function Reservas() {
           <h1 className="text-[28px] font-bold text-[#111111] leading-tight">Reservas</h1>
           <p className="text-sm text-[#888888] mt-0.5">{filtered.length} reserva{filtered.length !== 1 ? 's' : ''}</p>
         </div>
-        <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/nueva`)} className="btn-primary">
-          + Nueva reserva
-        </button>
+        {!soloLectura && (
+          <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/nueva`)} className="btn-primary">
+            + Nueva reserva
+          </button>
+        )}
       </div>
 
       {/* Stat cards */}
@@ -334,12 +336,16 @@ export default function Reservas() {
                     <td>
                       <div className="flex gap-3 items-center flex-wrap">
                         <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${r.id}`)} className="text-[var(--color-primario)] hover:text-[var(--color-primario-hover)] text-xs font-semibold transition-colors">Ver</button>
-                        <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${r.id}/editar`)} className="text-[#888] hover:text-[#333] text-xs font-medium transition-colors">Editar</button>
-                        <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${r.id}/pago`)} className="text-[var(--color-primario)] hover:text-[var(--color-primario-hover)] text-xs font-semibold transition-colors">Pago</button>
-                        {r.estado !== 'Finalizada' && r.estado !== 'Cancelada' && (
-                          <button onClick={() => handleFinalizar(r.id)} className="text-[#888] hover:text-[#333] text-xs font-medium transition-colors">Finalizar</button>
+                        {!soloLectura && (
+                          <>
+                            <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${r.id}/editar`)} className="text-[#888] hover:text-[#333] text-xs font-medium transition-colors">Editar</button>
+                            <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${r.id}/pago`)} className="text-[var(--color-primario)] hover:text-[var(--color-primario-hover)] text-xs font-semibold transition-colors">Pago</button>
+                            {r.estado !== 'Finalizada' && r.estado !== 'Cancelada' && (
+                              <button onClick={() => handleFinalizar(r.id)} className="text-[#888] hover:text-[#333] text-xs font-medium transition-colors">Finalizar</button>
+                            )}
+                            <button onClick={() => handleEliminar(r)} className="text-red-400 hover:text-red-600 text-xs font-medium transition-colors">Eliminar</button>
+                          </>
                         )}
-                        <button onClick={() => handleEliminar(r)} className="text-red-400 hover:text-red-600 text-xs font-medium transition-colors">Eliminar</button>
                       </div>
                     </td>
                   </tr>

@@ -1145,7 +1145,7 @@ const TABS = [
 // pasar por ese guard.
 export function tabsCajaVipVisibles(rol) {
   if (rol === 'limitado_caja_silvia') return TABS.filter((t) => t.v === 'silvia')
-  if (rol === 'limitado_reservas') return []
+  if (rol === 'limitado_reservas' || rol === 'solo_lectura') return []
   return TABS
 }
 

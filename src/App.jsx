@@ -14,6 +14,7 @@ import ReservaPago from './pages/ReservaPago'
 import Precios from './pages/Precios'
 import RedirectAComplejoDefault from './components/RedirectAComplejoDefault'
 import RequiereSeccion from './components/RequiereSeccion'
+import RequiereEscritura from './components/RequiereEscritura'
 import ComplejosDelMar from './pages/ComplejosDelMar'
 
 export default function App() {
@@ -51,10 +52,10 @@ export default function App() {
                   <Layout>
                     <Routes>
                       <Route path="reservas"            element={<Reservas />} />
-                      <Route path="reservas/nueva"       element={<ReservaForm />} />
+                      <Route path="reservas/nueva"       element={<RequiereEscritura><ReservaForm /></RequiereEscritura>} />
                       <Route path="reservas/:id"         element={<ReservaDetalle />} />
-                      <Route path="reservas/:id/pago"    element={<ReservaPago />} />
-                      <Route path="reservas/:id/editar"  element={<ReservaForm />} />
+                      <Route path="reservas/:id/pago"    element={<RequiereEscritura><ReservaPago /></RequiereEscritura>} />
+                      <Route path="reservas/:id/editar"  element={<RequiereEscritura><ReservaForm /></RequiereEscritura>} />
                       <Route path="disponibilidad"       element={<Disponibilidad />} />
                       <Route path="caja"                 element={<RequiereSeccion seccion="Caja"><Caja /></RequiereSeccion>} />
                       <Route path="ganancias"            element={<RequiereSeccion seccion="Ganancias"><Ganancias /></RequiereSeccion>} />

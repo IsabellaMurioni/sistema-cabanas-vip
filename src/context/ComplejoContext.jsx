@@ -106,7 +106,14 @@ export function rolParaComplejo(membresias, complejoId) {
 }
 
 export function esRolLimitado(rol) {
-  return rol === 'limitado_caja_silvia' || rol === 'limitado_reservas'
+  return rol === 'limitado_caja_silvia' || rol === 'limitado_reservas' || rol === 'solo_lectura'
+}
+
+// 'solo_lectura' (041_membresias_rol_solo_lectura.sql): ve Reservas,
+// Disponibilidad y Complejos del mar, y no puede modificar nada. Las
+// pantallas usan `soloLectura` del contexto para esconder las acciones.
+export function esSoloLectura(rol) {
+  return rol === 'solo_lectura'
 }
 
 // Qué secciones del sidebar oculta cada rol restringido — mapa
@@ -124,6 +131,7 @@ export function esRolLimitado(rol) {
 const SECCIONES_OCULTAS_POR_ROL = {
   limitado_caja_silvia: new Set(['Ganancias']),
   limitado_reservas:    new Set(['Ganancias', 'Caja']),
+  solo_lectura:         new Set(['Ganancias', 'Caja', 'Precios']),
 }
 
 export function seccionVisible(seccion, rol) {
@@ -209,6 +217,7 @@ export function ComplejoProvider({ children }) {
   }, [complejoActivo?.id])
 
   const rolActivo = rolParaComplejo(membresiasUsuario, complejoActivo?.id)
+  const soloLectura = esSoloLectura(rolActivo)
 
   const cabanasNombres = cabanasActivo.map((c) => c.nombre)
   const getCabanaColor = (nombreCabana) => resolverColorCabana(cabanasActivo, nombreCabana)
@@ -243,7 +252,7 @@ export function ComplejoProvider({ children }) {
     <ComplejoContext.Provider
       value={{
         todosLosComplejos, complejosConAcceso, complejoActivo, cambiarComplejo, cargando,
-        cabanasActivo, cabanasNombres, getCabanaColor, cabanasPorGrupo, rolActivo,
+        cabanasActivo, cabanasNombres, getCabanaColor, cabanasPorGrupo, rolActivo, soloLectura,
       }}
     >
       {children}

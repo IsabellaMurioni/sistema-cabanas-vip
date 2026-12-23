@@ -66,7 +66,7 @@ export default function ReservaDetalle() {
   const { id } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const { complejoActivo } = useComplejo()
+  const { complejoActivo, soloLectura } = useComplejo()
   const [reserva, setReserva] = useState(null)
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState(location.state?.toast || '')
@@ -135,12 +135,14 @@ export default function ReservaDetalle() {
             <p className="text-[#888] text-sm mt-0.5">{reserva.nombre_apellido}</p>
           </div>
         </div>
-        <div className="flex gap-2">
-          <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${id}/editar`)} className="btn-secondary">Editar</button>
-          {reserva.estado !== 'Finalizada' && reserva.estado !== 'Cancelada' && (
-            <button onClick={handleFinalizar} className="btn-primary">Finalizar</button>
-          )}
-        </div>
+        {!soloLectura && (
+          <div className="flex gap-2">
+            <button onClick={() => navigate(`/${complejoActivo.slug}/reservas/${id}/editar`)} className="btn-secondary">Editar</button>
+            {reserva.estado !== 'Finalizada' && reserva.estado !== 'Cancelada' && (
+              <button onClick={handleFinalizar} className="btn-primary">Finalizar</button>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="space-y-5">
